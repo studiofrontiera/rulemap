@@ -67,6 +67,7 @@ jobs:
             echo "--- output"; tail -c 6000 ops/out.txt 2>/dev/null
             echo "--- forge whoami"; forge whoami 2>&1 | tail -3
             echo "--- manifest app id"; grep -m1 "id:" manifest.yml
+            echo "--- recent app logs"; forge logs -e development -n 40 --non-interactive 2>&1 | tail -60
             echo "--- installations"; forge install list --non-interactive 2>&1 | tail -15
           } > ops/last-run.log
           git config user.name "studiofrontiera"; git config user.email "noreply@users.noreply.github.com"
