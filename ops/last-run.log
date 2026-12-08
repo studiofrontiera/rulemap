@@ -1,24 +1,37 @@
-run: 47980078167  step: register  status: success  at: 2026-12-08T03:36:44Z
+run: 47980403556  step: register-2  status: success  at: 2026-12-08T03:39:19Z
 --- output
+Creating a Developer Space makes you its admin and the billing admin for its linked transaction account. As the admin, you'll be responsible for managing access and paying for any usage charges.
+
+{
+  "id": "9f7ac746-3751-4413-af5b-510595abf5c6",
+  "name": "FRONTIERA"
+}
+developer space: 9f7ac746-3751-4413-af5b-510595abf5c6
 
 Press Ctrl+C to cancel.
 
-You are not currently a member of a Developer Space. You must be a member of a Developer Space to register an app. Please contact an admin to be added to an existing space or create a new one. To learn more about your Developer Space, go to: https://developer.atlassian.com/platform/forge/developer-space/developer-spaces-introduction
+✔ You are assigning your app to this Developer Space: FRONTIERA.
 
-Name your Developer Space. The name can include dashes, spaces, and underscores.
+Registering the app to you.
 
+✔ Terms accepted. Continuing with app registration...
 
-Error: Failed to create Developer Space: [MISSING_INPUT] "Enter a name for your Developer Space:" needs an answer, but the CLI is running in non-interactive mode, so it can't ask. Pass the answer as an option.
+Registering app...
 
-Rerunning the command with --verbose may give more details.
+ℹ Registering app
+ℹ Creating environments
+
+✔ Registered rulemap
+
+Your app is ready to work on, deploy, and install. We created 3 environments you can deploy to: production, staging, development.
+
+Use forge deploy to deploy your app to an environment.
 --- forge whoami
 Logged in as Artem Meleshchenko (studio@frontiera.cl)
 Account ID: 712020:2d7d489b-df50-4bd9-bc9a-e91c1c3469b4
 --- manifest app id
-  id: ari:cloud:ecosystem::app/REPLACE_WITH_APP_ID
+  id: ari:cloud:ecosystem::app/5e333259-1ea1-4149-8c65-de854060adb9
 --- installations
+The app is not installed anywhere.
+Run forge install to install your app on an Atlassian site.
 
-Error: Invalid ari string: ari:cloud:ecosystem::app/REPLACE_WITH_APP_ID. 'REPLACE_WITH_APP_ID' is not a valid value for appId as it violates the following constraints:
-  - value must match regex ^[0-9A-F]{8}-[0-9A-F]{4}-4[0-9A-F]{3}-[89AB][0-9A-F]{3}-[0-9A-F]{12}$ (requestId: 8cca64d8d7c44741b50116c4fca3ff3f)
-
-Rerunning the command with --verbose may give more details.
