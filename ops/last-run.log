@@ -1,25 +1,96 @@
-run: 47980656566  step: deploy  status: failure  at: 2026-12-08T03:40:59Z
+run: 47981015434  step: deploy-2  status: success  at: 2026-12-08T03:46:01Z
 --- output
 The linter checks the app code for known errors. Warnings are issues you should fix, but they won't stop the app code from building.
 Press Ctrl+C to cancel.
 
 /home/runner/work/rulemap/rulemap/manifest.yml
-60:10   error    found duplicate module key 'get-readiness'  valid-module-required
+0:0     warning  The "app.rovo" field is now required when using rovo:skill or rovo:mcp modules. Update your manifest before 5 Jan 2027 to avoid future deployment failures.  MANIFEST_INVALID_RULE
 
-/home/runner/work/rulemap/rulemap/manifest.yml
-1:0     error    must NOT have more than 255 characters  MANIFEST_INVALID_RULE
+⚠ 1 issue (0 errors, 1 warning, 0 approvals)
+  Issue found is not automatically fixable with forge lint.
+Deploying your app to the development environment.
+Press Ctrl+C to cancel.
 
-93:6    error    action required properties are 'function, description, actionType, key' or 'function, description, actionVerb, key' or 'endpoint, description, actionVerb, key' or 'endpoint, description, actionType, key'  MANIFEST_INVALID_RULE
+Running forge lint...
+1 issue found. Run forge lint to review the warnings.
 
-X 3 issues (3 errors, 0 warnings, 0 approvals)
-  Run forge lint --fix to automatically fix 1 error and 0 warnings.
+Deploying rulemap to development...
 
+ℹ Packaging app files
+ℹ Uploading app
+ℹ Validating manifest
+ℹ Deploying to environment
+
+✔ Deployed
+
+Deployed rulemap to the development environment.
+
+We've detected new scopes or egress URLs in your app.
+Run forge install --upgrade and restart your tunnel to put them into effect.
+
+ℹ The version of your app [2.0.0] that was just deployed to [development] is eligible for the Runs on Atlassian program.
+
+To know more about Runs on Atlassian, go to https://go.atlassian.com/runs-on-atlassian.
+
+Error: Could not find an installation for the provided Atlassian app
+
+Rerunning the command with --verbose may give more details.
+
+Installing your app onto an Atlassian site.
+Press Ctrl+C to cancel.
+
+Your app will be installed with the following scopes:
+- read:jira-work
+- write:jira-work
+- read:space:confluence
+- read:page:confluence
+- storage:app
+
+WARNING: You are about to install a development app to a production site. If you do not intend to test your app, we strongly recommend that you deploy your app to production and install the production version instead.
+Installing your app in Jira on to development...
+✔ Install in Jira complete!
+
+
+We detected your app requires scopes across multiple Atlassian apps.
+Run forge install for each of the following:
+ - forge install -p Confluence -s rulemap-coffee.atlassian.net -e development
+Your app in the development environment is now installed in Jira on rulemap-coffee.atlassian.net. You can install the app into other Atlassian apps by running the forge install command again.
+
+Check it out here: https://rulemap-coffee.atlassian.net/jira/apps/5e333259-1ea1-4149-8c65-de854060adb9/a61dad49-e601-4ba5-a45a-5495daac896a
+
+Error: Could not find an installation for the provided Atlassian app
+
+Rerunning the command with --verbose may give more details.
+
+Installing your app onto an Atlassian site.
+Press Ctrl+C to cancel.
+
+Your app will be installed with the following scopes:
+- read:jira-work
+- write:jira-work
+- read:space:confluence
+- read:page:confluence
+- storage:app
+
+WARNING: You are about to install a development app to a production site. If you do not intend to test your app, we strongly recommend that you deploy your app to production and install the production version instead.
+Installing your app in Confluence on to development...
+✔ Install in Confluence complete!
+
+Your app in the development environment is now installed in Confluence on rulemap-coffee.atlassian.net. You can install the app into other Atlassian apps by running the forge install command again.
 --- forge whoami
 Logged in as Artem Meleshchenko (studio@frontiera.cl)
 Account ID: 712020:2d7d489b-df50-4bd9-bc9a-e91c1c3469b4
 --- manifest app id
   id: ari:cloud:ecosystem::app/5e333259-1ea1-4149-8c65-de854060adb9
 --- installations
-The app is not installed anywhere.
-Run forge install to install your app on an Atlassian site.
 
+Showing all the current installations and connections for your app.
+┌──────────────────────────────────────┬─────────────┬──────────────┬──────────────────────────────────────────┬─────────┬────────────┐
+│ Installation ID                      │ Environment │ Installed in │ Connected to                             │ Version │ Status     │
+├──────────────────────────────────────┼─────────────┼──────────────┼──────────────────────────────────────────┼─────────┼────────────┤
+│ 35e953b9-a988-4b9c-9441-d2898deb66de │ development │ Site         │ rulemap-coffee.atlassian.net: Jira       │ 2       │ Up-to-date │
+├──────────────────────────────────────┼─────────────┼──────────────┼──────────────────────────────────────────┼─────────┼────────────┤
+│ c4d45287-66a0-45f6-b314-6465c9ef0f58 │ development │ Site         │ rulemap-coffee.atlassian.net: Confluence │ 2       │ Up-to-date │
+└──────────────────────────────────────┴─────────────┴──────────────┴──────────────────────────────────────────┴─────────┴────────────┘
+
+View the full list in the developer console: https://developer.atlassian.com/console/myapps/5e333259-1ea1-4149-8c65-de854060adb9/monitoring/installations
