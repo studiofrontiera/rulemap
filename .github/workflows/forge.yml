@@ -1,0 +1,51 @@
+name: forge
+on:
+  workflow_dispatch:
+    inputs:
+      step:
+        description: "lint | register | deploy | seed"
+        required: true
+        default: deploy
+permissions:
+  contents: write
+env:
+  FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
+  FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
+  FORGE_DISABLE_ANALYTICS: "1"
+  SITE: ${{ vars.ATL_SITE || 'frontiera-rulemap.atlassian.net' }}
+jobs:
+  forge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npm i -g @forge/cli@latest
+      - run: npm test
+      - name: register (once; commits app id into manifest)
+        if: inputs.step == 'register'
+        run: |
+          forge developer-spaces list --non-interactive || true
+          SPACE=$(forge developer-spaces list --non-interactive --json 2>/dev/null | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{const j=JSON.parse(s);const a=Array.isArray(j)?j:(j.developerSpaces||j.items||[]);console.log(a[0]?.id||'')}catch{console.log('')}})")
+          if [ -n "$SPACE" ]; then forge register rulemap --non-interactive --accept-terms -s "$SPACE"; else forge register rulemap --non-interactive --accept-terms; fi
+          grep -n "id:" manifest.yml | head -2
+          git config user.name "studiofrontiera"; git config user.email "noreply@users.noreply.github.com"
+          git add manifest.yml && git commit -m "Register Forge app id" && git push
+      - name: lint
+        if: inputs.step == 'lint' || inputs.step == 'deploy'
+        run: forge lint
+      - name: deploy and install
+        if: inputs.step == 'deploy'
+        run: |
+          forge deploy --non-interactive -e development
+          for p in jira confluence; do
+            forge install --non-interactive --confirm-scopes -e development --site "$SITE" --product $p --upgrade \
+              || forge install --non-interactive --confirm-scopes -e development --site "$SITE" --product $p
+          done
+      - name: seed demo data
+        if: inputs.step == 'seed'
+        env:
+          ATL_SITE: ${{ vars.ATL_SITE || 'frontiera-rulemap.atlassian.net' }}
+          ATL_EMAIL: ${{ secrets.FORGE_EMAIL }}
+          ATL_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
+        run: node scripts/seed-demo.mjs
