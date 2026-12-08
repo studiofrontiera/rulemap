@@ -4,6 +4,14 @@ app:
     name: nodejs24.x
     memoryMB: 512
     architecture: arm64
+  rovo:
+    tag: rulemap
+    description: Map regulations to affected procedures and track remediation in Jira
+    keywords:
+      - compliance
+      - regulation
+      - SOP
+      - audit
 
 permissions:
   scopes:
