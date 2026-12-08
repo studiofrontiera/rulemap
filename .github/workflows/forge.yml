@@ -12,7 +12,7 @@ env:
   FORGE_EMAIL: ${{ secrets.FORGE_EMAIL }}
   FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
   FORGE_DISABLE_ANALYTICS: "1"
-  SITE: ${{ vars.ATL_SITE || 'frontiera-rulemap.atlassian.net' }}
+  SITE: ${{ vars.ATL_SITE || 'rulemap-coffee.atlassian.net' }}
 defaults:
   run:
     shell: bash -o pipefail {0}
@@ -50,7 +50,7 @@ jobs:
       - name: seed demo data
         if: contains(steps.s.outputs.step, 'seed')
         env:
-          ATL_SITE: ${{ vars.ATL_SITE || 'frontiera-rulemap.atlassian.net' }}
+          ATL_SITE: ${{ vars.ATL_SITE || 'rulemap-coffee.atlassian.net' }}
           ATL_EMAIL: ${{ secrets.FORGE_EMAIL }}
           ATL_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
         run: node scripts/seed-demo.mjs 2>&1 | tee -a ops/out.txt
