@@ -4,6 +4,7 @@ import ForgeReconciler, {
   SectionMessage, Select, Spinner, Stack, Strong, Tab, TabList, TabPanel, Tabs, Text, TextArea, Textfield, xcss,
 } from '@forge/react';
 import { invoke } from '@forge/bridge';
+import { SAMPLE } from '../demo/sample';
 
 const card = xcss({ padding: 'space.200', borderColor: 'color.border', borderWidth: 'border.width', borderStyle: 'solid', borderRadius: 'border.radius' });
 const conf = { high: 'success', medium: 'inprogress', low: 'default' };
@@ -104,11 +105,14 @@ function NewChange({ onCreated }) {
       <Label labelFor="t">Title</Label>
       <Textfield id="t" placeholder="EUDR 2023/1115 readiness" value={title} onChange={(e) => setTitle(e.target.value)} />
       <Label labelFor="d">Applies from (optional)</Label>
-      <DatePicker id="d" value={date} onChange={(v) => setDate(v)} />
+      <DatePicker id="d" value={date} placeholder="YYYY-MM-DD (inferred from the text if empty)" dateFormat="YYYY-MM-DD" onChange={(v) => setDate(v)} />
       <Label labelFor="x">Rule text</Label>
       <TextArea id="x" minimumRows={10} value={text} onChange={(e) => setText(e.target.value)} placeholder="1. Operators shall …" />
       {error ? <SectionMessage appearance="error"><Text>{error}</Text></SectionMessage> : null}
-      <Inline><Button appearance="primary" isDisabled={busy || text.length < 40} onClick={run}>{busy ? 'Mapping…' : 'Map impact'}</Button></Inline>
+      <Inline space="space.100">
+        <Button appearance="primary" isDisabled={busy || text.length < 40} onClick={run}>{busy ? 'Mapping…' : 'Map impact'}</Button>
+        <Button appearance="subtle" isDisabled={busy} onClick={() => { setTitle(SAMPLE.title); setText(SAMPLE.text); }}>Load sample: EUDR for coffee importers</Button>
+      </Inline>
     </Stack>
   );
 }
