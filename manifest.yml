@@ -72,14 +72,9 @@ modules:
   action:
     - key: find-affected-procedures
       name: Find affected procedures
-      function: find-affected
+      function: fn-find-affected
       actionVerb: GET
-      description: >
-        Analyze the text of a new regulation, standard or rule change. Splits it
-        into obligation clauses, scans the procedures (SOP) library in
-        Confluence and returns, for every clause, the procedures that must
-        change, the exact passage to review, confidence, deadlines and coverage
-        gaps. Saves the analysis and returns a changeId.
+      description: "Analyze a regulation or rule change text: split it into obligation clauses, scan the Confluence procedure library and return affected procedures, passages to review, confidence, deadlines and coverage gaps. Returns a changeId."
       inputs:
         regulationText:
           title: Regulation text
@@ -100,13 +95,9 @@ modules:
 
     - key: create-remediation-tasks
       name: Create remediation tasks
-      function: create-tasks
+      function: fn-create-tasks
       actionVerb: CREATE
-      description: >
-        Creates one Jira task per approved obligation clause of a saved rule
-        change, linked to the affected Confluence procedure, with the clause
-        text, the passage to review and the effective date as due date. Call
-        only after the user confirmed which clauses to include.
+      description: "Create one Jira task per confirmed obligation clause of a saved rule change, linked to the affected Confluence procedure, with the effective date as due date. Call only after the user confirms the clauses."
       inputs:
         changeId:
           title: Change ID
@@ -127,12 +118,9 @@ modules:
 
     - key: get-readiness
       name: Get readiness
-      function: get-readiness
+      function: fn-get-readiness
       actionVerb: GET
-      description: >
-        Returns readiness for saved regulatory changes: clauses, tasks created,
-        tasks done, coverage gaps, days left until the effective date and status
-        of every linked Jira task.
+      description: "Get readiness of saved regulatory changes: obligations, tasks created and done, coverage gaps, days left to the effective date and status of each linked Jira task."
       inputs:
         changeId:
           title: Change ID
@@ -142,12 +130,9 @@ modules:
 
     - key: get-procedure-obligations
       name: Get procedure obligations
-      function: get-obligations
+      function: fn-get-obligations
       actionVerb: GET
-      description: >
-        Lists the open regulatory obligations that affect one procedure page,
-        with clause text, Jira task and status. Uses the current Confluence page
-        when the user is on one.
+      description: "List open regulatory obligations affecting one procedure page, with clause text, Jira task and status. Uses the current Confluence page when the user is on one."
       inputs:
         procedureTitle:
           title: Procedure title
@@ -166,13 +151,13 @@ modules:
       handler: index.handler
     - key: byline-props
       handler: index.bylineProps
-    - key: find-affected
+    - key: fn-find-affected
       handler: index.findAffectedProcedures
-    - key: create-tasks
+    - key: fn-create-tasks
       handler: index.createRemediationTasks
-    - key: get-readiness
+    - key: fn-get-readiness
       handler: index.getReadiness
-    - key: get-obligations
+    - key: fn-get-obligations
       handler: index.getProcedureObligations
 
 resources:
