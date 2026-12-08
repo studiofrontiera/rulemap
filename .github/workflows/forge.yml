@@ -30,9 +30,14 @@ jobs:
       - name: register (once; commits app id into manifest)
         if: steps.s.outputs.step == 'register'
         run: |
-          forge developer-spaces list --non-interactive || true
-          SPACE=$(forge developer-spaces list --non-interactive --json 2>/dev/null | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{const j=JSON.parse(s);const a=Array.isArray(j)?j:(j.developerSpaces||j.items||[]);console.log(a[0]?.id||'')}catch{console.log('')}})")
-          if [ -n "$SPACE" ]; then forge register rulemap --non-interactive --accept-terms -s "$SPACE" 2>&1 | tee -a ops/out.txt; else forge register rulemap --non-interactive --accept-terms 2>&1 | tee -a ops/out.txt; fi
+          pick() { node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{const j=JSON.parse(s.slice(s.indexOf(s.match(/[\[{]/)[0])));const a=Array.isArray(j)?j:(j.developerSpaces||j.items||j.spaces||[j]);console.log((a[0]&&(a[0].id||a[0].developerSpaceId))||'')}catch(e){console.log('')}})"; }
+          SPACE=$(forge developer-spaces list --non-interactive --json 2>/dev/null | pick)
+          if [ -z "$SPACE" ]; then
+            forge developer-spaces create "FRONTIERA" --non-interactive --json 2>&1 | tee -a ops/out.txt
+            SPACE=$(forge developer-spaces list --non-interactive --json 2>/dev/null | pick)
+          fi
+          echo "developer space: $SPACE" | tee -a ops/out.txt
+          forge register rulemap --non-interactive --accept-terms -s "$SPACE" 2>&1 | tee -a ops/out.txt
           grep -n "id:" manifest.yml | head -2
           git config user.name "studiofrontiera"; git config user.email "noreply@users.noreply.github.com"
           git add manifest.yml && git commit -m "Register Forge app id" && git push || true
