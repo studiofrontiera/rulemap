@@ -1,4 +1,4 @@
-run: 47981731570  step: deploy-3  status: success  at: 2026-12-08T03:50:30Z
+run: 47989333425  step: deploy-4  status: success  at: 2026-12-08T04:49:32Z
 --- output
 The linter checks the app code for known errors. Warnings are issues you should fix, but they won't stop the app code from building.
 Press Ctrl+C to cancel.
@@ -22,7 +22,7 @@ Deploying rulemap to development...
 
 Deployed rulemap to the development environment.
 
-ℹ The version of your app [2.1.0] that was just deployed to [development] is eligible for the Runs on Atlassian program.
+ℹ The version of your app [2.2.0] that was just deployed to [development] is eligible for the Runs on Atlassian program.
 
 To know more about Runs on Atlassian, go to https://go.atlassian.com/runs-on-atlassian.
 
