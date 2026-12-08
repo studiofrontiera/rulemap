@@ -1,0 +1,17 @@
+run: 47978150493  step: lint  status: failure  at: 2026-12-08T03:22:05Z
+--- output
+
+Error: Not logged in. Run forge login, or set the FORGE_EMAIL and FORGE_API_TOKEN environment variables before trying again. See https://go.atlassian.com/dac/platform/forge/getting-started/#log-in-with-an-atlassian-api-token for more.
+
+Rerunning the command with --verbose may give more details.
+--- forge whoami
+Error: Not logged in. Run forge login, or set the FORGE_EMAIL and FORGE_API_TOKEN environment variables before trying again. See https://go.atlassian.com/dac/platform/forge/getting-started/#log-in-with-an-atlassian-api-token for more.
+
+Rerunning the command with --verbose may give more details.
+--- manifest app id
+  id: ari:cloud:ecosystem::app/REPLACE_WITH_APP_ID
+--- installations
+
+Error: Not logged in. Run forge login, or set the FORGE_EMAIL and FORGE_API_TOKEN environment variables before trying again. See https://go.atlassian.com/dac/platform/forge/getting-started/#log-in-with-an-atlassian-api-token for more.
+
+Rerunning the command with --verbose may give more details.
