@@ -28,7 +28,7 @@ jobs:
         run: echo "step=$(tr -d ' \n' < ops/step)" >> "$GITHUB_OUTPUT"
       - run: npm test
       - name: register (once; commits app id into manifest)
-        if: steps.s.outputs.step == 'register'
+        if: contains(steps.s.outputs.step, 'register')
         run: |
           pick() { node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{const j=JSON.parse(s.slice(s.indexOf(s.match(/[\[{]/)[0])));const a=Array.isArray(j)?j:(j.developerSpaces||j.items||j.spaces||[j]);console.log((a[0]&&(a[0].id||a[0].developerSpaceId))||'')}catch(e){console.log('')}})"; }
           SPACE=$(forge developer-spaces list --non-interactive --json 2>/dev/null | pick)
