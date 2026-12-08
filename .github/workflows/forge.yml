@@ -1,11 +1,11 @@
 name: forge
+# Trigger: edit ops/step (one of: lint | register | deploy | seed | deploy+seed) and push to main.
+# The run commits its log to ops/last-run.log so it can be read without the Actions UI.
 on:
+  push:
+    branches: [main]
+    paths: [ops/step]
   workflow_dispatch:
-    inputs:
-      step:
-        description: "lint | register | deploy | seed"
-        required: true
-        default: deploy
 permissions:
   contents: write
 env:
@@ -13,6 +13,9 @@ env:
   FORGE_API_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
   FORGE_DISABLE_ANALYTICS: "1"
   SITE: ${{ vars.ATL_SITE || 'frontiera-rulemap.atlassian.net' }}
+defaults:
+  run:
+    shell: bash -o pipefail {0}
 jobs:
   forge:
     runs-on: ubuntu-latest
@@ -21,31 +24,46 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: npm ci && npm i -g @forge/cli@latest
+      - id: s
+        run: echo "step=$(tr -d ' \n' < ops/step)" >> "$GITHUB_OUTPUT"
       - run: npm test
       - name: register (once; commits app id into manifest)
-        if: inputs.step == 'register'
+        if: steps.s.outputs.step == 'register'
         run: |
           forge developer-spaces list --non-interactive || true
           SPACE=$(forge developer-spaces list --non-interactive --json 2>/dev/null | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{try{const j=JSON.parse(s);const a=Array.isArray(j)?j:(j.developerSpaces||j.items||[]);console.log(a[0]?.id||'')}catch{console.log('')}})")
-          if [ -n "$SPACE" ]; then forge register rulemap --non-interactive --accept-terms -s "$SPACE"; else forge register rulemap --non-interactive --accept-terms; fi
+          if [ -n "$SPACE" ]; then forge register rulemap --non-interactive --accept-terms -s "$SPACE" 2>&1 | tee -a ops/out.txt; else forge register rulemap --non-interactive --accept-terms 2>&1 | tee -a ops/out.txt; fi
           grep -n "id:" manifest.yml | head -2
           git config user.name "studiofrontiera"; git config user.email "noreply@users.noreply.github.com"
-          git add manifest.yml && git commit -m "Register Forge app id" && git push
+          git add manifest.yml && git commit -m "Register Forge app id" && git push || true
       - name: lint
-        if: inputs.step == 'lint' || inputs.step == 'deploy'
-        run: forge lint
+        if: contains(steps.s.outputs.step, 'lint') || contains(steps.s.outputs.step, 'deploy')
+        run: forge lint 2>&1 | tee -a ops/out.txt
       - name: deploy and install
-        if: inputs.step == 'deploy'
+        if: contains(steps.s.outputs.step, 'deploy')
         run: |
-          forge deploy --non-interactive -e development
+          forge deploy --non-interactive -e development 2>&1 | tee -a ops/out.txt
           for p in jira confluence; do
-            forge install --non-interactive --confirm-scopes -e development --site "$SITE" --product $p --upgrade \
-              || forge install --non-interactive --confirm-scopes -e development --site "$SITE" --product $p
+            forge install --non-interactive --confirm-scopes -e development --site "$SITE" --product $p --upgrade 2>&1 | tee -a ops/out.txt \
+              || forge install --non-interactive --confirm-scopes -e development --site "$SITE" --product $p 2>&1 | tee -a ops/out.txt
           done
       - name: seed demo data
-        if: inputs.step == 'seed'
+        if: contains(steps.s.outputs.step, 'seed')
         env:
           ATL_SITE: ${{ vars.ATL_SITE || 'frontiera-rulemap.atlassian.net' }}
           ATL_EMAIL: ${{ secrets.FORGE_EMAIL }}
           ATL_TOKEN: ${{ secrets.FORGE_API_TOKEN }}
-        run: node scripts/seed-demo.mjs
+        run: node scripts/seed-demo.mjs 2>&1 | tee -a ops/out.txt
+      - name: write run log back to repo
+        if: always()
+        run: |
+          {
+            echo "run: ${{ github.run_id }}  step: ${{ steps.s.outputs.step }}  status: ${{ job.status }}  at: $(date -u +%FT%TZ)"
+            echo "--- output"; tail -c 6000 ops/out.txt 2>/dev/null
+            echo "--- forge whoami"; forge whoami 2>&1 | tail -3
+            echo "--- manifest app id"; grep -m1 "id:" manifest.yml
+            echo "--- installations"; forge install list --non-interactive 2>&1 | tail -15
+          } > ops/last-run.log
+          git config user.name "studiofrontiera"; git config user.email "noreply@users.noreply.github.com"
+          git pull --rebase -q || true
+          git add ops/last-run.log && git commit -qm "ops: run log [skip ci]" && git push || true
