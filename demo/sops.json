@@ -1,0 +1,42 @@
+[
+  {
+    "title": "SOP-01 Green Coffee Supplier Onboarding",
+    "body": "<h2>Purpose</h2><p>Defines how Altura Coffee Importers approves new green coffee suppliers (farms, cooperatives and exporters).</p><h2>Steps</h2><ol><li>Buyer collects the supplier questionnaire: legal name, export licence, farm or cooperative list and certifications.</li><li>Quality team requests three pre-shipment samples and records cupping scores.</li><li>Finance checks bank details and payment terms.</li><li>Supplier is approved by the Head of Sourcing and added to the approved supplier list.</li></ol><h2>Records</h2><p>The questionnaire and approval email are stored in the supplier folder. Supplier status is reviewed every two years.</p>"
+  },
+  {
+    "title": "SOP-02 Lot Receiving and Traceability",
+    "body": "<h2>Purpose</h2><p>Ensures each green coffee lot received at the Hamburg warehouse can be identified.</p><h2>Steps</h2><ol><li>Warehouse checks bag marks against the shipping documents and assigns an internal lot number.</li><li>Lots from the same exporter and region may be blended into a house lot to optimise warehouse space.</li><li>The lot number, exporter, region and weight are entered in the ERP.</li><li>Damaged bags are photographed and reported to the buyer.</li></ol><h2>Traceability</h2><p>Traceability is maintained to exporter and region level. Farm level information is kept when the supplier provides it.</p>"
+  },
+  {
+    "title": "SOP-03 Purchase Contracts and Shipping Documents",
+    "body": "<h2>Purpose</h2><p>Standard terms for buying green coffee.</p><h2>Contract content</h2><ul><li>Quality description, crop year, grade and screen size.</li><li>Price, fixation method and payment terms.</li><li>Shipping period, port of loading and Incoterms.</li><li>Required documents: commercial invoice, bill of lading, certificate of origin, phytosanitary certificate and weight note.</li></ul><p>Suppliers must send documents seven days before vessel arrival.</p>"
+  },
+  {
+    "title": "SOP-04 Roasting HACCP Plan",
+    "body": "<h2>Scope</h2><p>Food safety controls for the roastery.</p><h2>Critical control points</h2><ol><li>Destoner and magnet before roasting to remove foreign bodies.</li><li>Roast end temperature recorded for every batch.</li><li>Cooling and degassing in closed silos.</li><li>Packaging seal integrity checked every hour.</li></ol><p>Deviations are logged and the batch is put on hold until the Quality Manager releases it.</p>"
+  },
+  {
+    "title": "SOP-05 Labelling and Allergen Control",
+    "body": "<h2>Purpose</h2><p>Correct labels for retail and wholesale bags.</p><ul><li>Each label shows product name, net weight, best before date, roast date, lot code and the address of the company.</li><li>Flavoured coffees list all ingredients and allergens in bold.</li><li>Origin claims (country, region, farm) must match the lot record in the ERP.</li></ul>"
+  },
+  {
+    "title": "SOP-06 Record Retention Policy",
+    "body": "<h2>Purpose</h2><p>How long Altura keeps business records.</p><table><tr><th>Record</th><th>Retention</th></tr><tr><td>Supplier questionnaires and contracts</td><td>3 years</td></tr><tr><td>Shipping and customs documents</td><td>3 years</td></tr><tr><td>Roasting batch records</td><td>2 years</td></tr><tr><td>Accounting records</td><td>10 years</td></tr></table><p>Records are deleted automatically after the retention period. Authorities may request records through the Legal team.</p>"
+  },
+  {
+    "title": "SOP-07 Customs and Import Declarations",
+    "body": "<h2>Purpose</h2><p>Import clearance of green coffee into the EU.</p><ol><li>The customs broker files the import declaration using HS code 0901 11 for green coffee not decaffeinated.</li><li>Altura provides invoice, bill of lading, certificate of origin and phytosanitary certificate.</li><li>Duties and VAT are paid via the deferred account.</li><li>Release notes are filed with the shipment record.</li></ol>"
+  },
+  {
+    "title": "SOP-08 Supplier Risk Review",
+    "body": "<h2>Purpose</h2><p>Annual commercial risk review of key suppliers.</p><p>The Head of Sourcing scores each supplier on delivery reliability, quality consistency, price competitiveness and financial stability. Suppliers with a low score are put on a watch list and volumes are reduced. Country political risk is considered informally.</p>"
+  },
+  {
+    "title": "SOP-09 Sustainability and Marketing Claims",
+    "body": "<h2>Purpose</h2><p>Rules for sustainability messages on packaging, website and social media.</p><ul><li>Claims such as organic or Fairtrade require a valid certificate for the lot.</li><li>General claims like eco-friendly are not allowed without evidence approved by the Sustainability Lead.</li><li>We publish an annual impact report about our sourcing programmes.</li></ul>"
+  },
+  {
+    "title": "SOP-10 Cupping and Quality Grading",
+    "body": "<h2>Purpose</h2><p>Sensory evaluation of samples.</p><ol><li>Samples are roasted light within 24 hours of cupping.</li><li>Five cups per sample, scored on the SCA form.</li><li>Defects are counted on 350 g of green coffee.</li><li>Scores above 84 qualify for the specialty range.</li></ol>"
+  }
+]

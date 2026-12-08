@@ -1,0 +1,19 @@
+{
+  "name": "rulemap",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RuleMap: maps new regulations to the procedures they affect and tracks remediation in Jira (Atlassian Forge app).",
+  "license": "MIT",
+  "scripts": {
+    "test": "node test/engine.test.js",
+    "lint": "forge lint"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.0",
+    "@forge/bridge": "^7.5.0",
+    "@forge/kvs": "^2.1.4",
+    "@forge/react": "^12.6.1",
+    "@forge/resolver": "^2.0.2",
+    "react": "^18.3.1"
+  }
+}

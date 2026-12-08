@@ -1,0 +1,180 @@
+app:
+  id: ari:cloud:ecosystem::app/REPLACE_WITH_APP_ID
+  runtime:
+    name: nodejs24.x
+    memoryMB: 512
+    architecture: arm64
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:space:confluence
+    - read:page:confluence
+    - storage:app
+
+modules:
+  jira:globalPage:
+    - key: rulemap-dashboard
+      title: RuleMap
+      icon: resource:static;icon.svg
+      resource: dashboard
+      resolver:
+        function: resolver
+      render: native
+
+  jira:issuePanel:
+    - key: rulemap-issue-panel
+      title: RuleMap context
+      icon: resource:static;icon.svg
+      resource: issuepanel
+      resolver:
+        function: resolver
+      render: native
+
+  confluence:contentBylineItem:
+    - key: rulemap-byline
+      title: RuleMap
+      icon: resource:static;icon.svg
+      resource: byline
+      resolver:
+        function: resolver
+      render: native
+      dynamicProperties:
+        function: byline-props
+
+  rovo:agent:
+    - key: rulemap-agent
+      name: RuleMap
+      description: Maps new regulations to the procedures they affect and turns each obligation into a tracked Jira task.
+      icon: resource:static;icon.svg
+      prompt: resource:prompts;agent-prompt.txt
+      conversationStarters:
+        - Which of our procedures does this new regulation affect?
+        - How ready are we for our open regulatory changes?
+        - What open obligations affect this procedure?
+      actions:
+        - find-affected-procedures
+        - create-remediation-tasks
+        - get-readiness
+        - get-procedure-obligations
+
+  rovo:mcp:
+    - key: rulemap-mcp
+      name: RuleMap MCP
+      tools:
+        - find-affected-procedures
+        - create-remediation-tasks
+        - get-readiness
+        - get-procedure-obligations
+
+  action:
+    - key: find-affected-procedures
+      name: Find affected procedures
+      function: find-affected
+      actionVerb: GET
+      description: >
+        Analyze the text of a new regulation, standard or rule change. Splits it into obligation clauses,
+        scans the procedures (SOP) library in Confluence and returns, for every clause, the procedures
+        that must change, the exact passage to review, confidence, deadlines and coverage gaps.
+        Saves the analysis and returns a changeId.
+      inputs:
+        regulationText:
+          title: Regulation text
+          type: string
+          required: true
+          description: Full text or excerpt of the regulation or rule change.
+        title:
+          title: Title
+          type: string
+          required: false
+          description: Short name of the regulation, for example "EUDR 2023/1115".
+        effectiveDate:
+          title: Effective date
+          type: string
+          required: false
+          description: Date the rule applies from, YYYY-MM-DD. Inferred from the text when missing.
+
+    - key: create-remediation-tasks
+      name: Create remediation tasks
+      function: create-tasks
+      actionVerb: CREATE
+      description: >
+        Creates one Jira task per approved obligation clause of a saved rule change, linked to the affected
+        Confluence procedure, with the clause text, the passage to review and the effective date as due date.
+        Call only after the user confirmed which clauses to include.
+      inputs:
+        changeId:
+          title: Change ID
+          type: string
+          required: true
+          description: changeId returned by find-affected-procedures.
+        clauseIds:
+          title: Clause IDs
+          type: string
+          required: false
+          description: Comma-separated clause IDs (c1,c2). Empty means all clauses that are not dismissed.
+        projectKey:
+          title: Jira project key
+          type: string
+          required: false
+          description: Overrides the default compliance project.
+
+    - key: get-readiness
+      name: Get readiness
+      function: get-readiness
+      actionVerb: GET
+      description: >
+        Returns readiness for saved regulatory changes: clauses, tasks created, tasks done, coverage gaps,
+        days left until the effective date and status of every linked Jira task.
+      inputs:
+        changeId:
+          title: Change ID
+          type: string
+          required: false
+          description: One change; empty returns all changes.
+
+    - key: get-procedure-obligations
+      name: Get procedure obligations
+      function: get-obligations
+      actionVerb: GET
+      description: >
+        Lists the open regulatory obligations that affect one procedure page, with clause text, Jira task and status.
+        Uses the current Confluence page when the user is on one.
+      inputs:
+        procedureTitle:
+          title: Procedure title
+          type: string
+          required: false
+          description: Title of the procedure page, for example "SOP-06 Record Retention Policy".
+        pageId:
+          title: Page ID
+          type: string
+          required: false
+          description: Confluence page ID.
+
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: byline-props
+      handler: index.bylineProps
+    - key: find-affected
+      handler: index.findAffectedProcedures
+    - key: create-tasks
+      handler: index.createRemediationTasks
+    - key: get-readiness
+      handler: index.getReadiness
+    - key: get-obligations
+      handler: index.getProcedureObligations
+
+resources:
+  - key: dashboard
+    path: src/frontend/dashboard.jsx
+  - key: issuepanel
+    path: src/frontend/issuepanel.jsx
+  - key: byline
+    path: src/frontend/byline.jsx
+  - key: static
+    path: static
+  - key: prompts
+    path: prompts
