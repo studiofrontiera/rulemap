@@ -1,5 +1,5 @@
 app:
-  id: ari:cloud:ecosystem::app/REPLACE_WITH_APP_ID
+  id: ari:cloud:ecosystem::app/5e333259-1ea1-4149-8c65-de854060adb9
   runtime:
     name: nodejs24.x
     memoryMB: 512
@@ -46,7 +46,8 @@ modules:
   rovo:agent:
     - key: rulemap-agent
       name: RuleMap
-      description: Maps new regulations to the procedures they affect and turns each obligation into a tracked Jira task.
+      description: Maps new regulations to the procedures they affect and turns each
+        obligation into a tracked Jira task.
       icon: resource:static;icon.svg
       prompt: resource:prompts;agent-prompt.txt
       conversationStarters:
@@ -74,10 +75,11 @@ modules:
       function: find-affected
       actionVerb: GET
       description: >
-        Analyze the text of a new regulation, standard or rule change. Splits it into obligation clauses,
-        scans the procedures (SOP) library in Confluence and returns, for every clause, the procedures
-        that must change, the exact passage to review, confidence, deadlines and coverage gaps.
-        Saves the analysis and returns a changeId.
+        Analyze the text of a new regulation, standard or rule change. Splits it
+        into obligation clauses, scans the procedures (SOP) library in
+        Confluence and returns, for every clause, the procedures that must
+        change, the exact passage to review, confidence, deadlines and coverage
+        gaps. Saves the analysis and returns a changeId.
       inputs:
         regulationText:
           title: Regulation text
@@ -93,16 +95,18 @@ modules:
           title: Effective date
           type: string
           required: false
-          description: Date the rule applies from, YYYY-MM-DD. Inferred from the text when missing.
+          description: Date the rule applies from, YYYY-MM-DD. Inferred from the text when
+            missing.
 
     - key: create-remediation-tasks
       name: Create remediation tasks
       function: create-tasks
       actionVerb: CREATE
       description: >
-        Creates one Jira task per approved obligation clause of a saved rule change, linked to the affected
-        Confluence procedure, with the clause text, the passage to review and the effective date as due date.
-        Call only after the user confirmed which clauses to include.
+        Creates one Jira task per approved obligation clause of a saved rule
+        change, linked to the affected Confluence procedure, with the clause
+        text, the passage to review and the effective date as due date. Call
+        only after the user confirmed which clauses to include.
       inputs:
         changeId:
           title: Change ID
@@ -113,7 +117,8 @@ modules:
           title: Clause IDs
           type: string
           required: false
-          description: Comma-separated clause IDs (c1,c2). Empty means all clauses that are not dismissed.
+          description: Comma-separated clause IDs (c1,c2). Empty means all clauses that
+            are not dismissed.
         projectKey:
           title: Jira project key
           type: string
@@ -125,8 +130,9 @@ modules:
       function: get-readiness
       actionVerb: GET
       description: >
-        Returns readiness for saved regulatory changes: clauses, tasks created, tasks done, coverage gaps,
-        days left until the effective date and status of every linked Jira task.
+        Returns readiness for saved regulatory changes: clauses, tasks created,
+        tasks done, coverage gaps, days left until the effective date and status
+        of every linked Jira task.
       inputs:
         changeId:
           title: Change ID
@@ -139,14 +145,16 @@ modules:
       function: get-obligations
       actionVerb: GET
       description: >
-        Lists the open regulatory obligations that affect one procedure page, with clause text, Jira task and status.
-        Uses the current Confluence page when the user is on one.
+        Lists the open regulatory obligations that affect one procedure page,
+        with clause text, Jira task and status. Uses the current Confluence page
+        when the user is on one.
       inputs:
         procedureTitle:
           title: Procedure title
           type: string
           required: false
-          description: Title of the procedure page, for example "SOP-06 Record Retention Policy".
+          description: Title of the procedure page, for example "SOP-06 Record Retention
+            Policy".
         pageId:
           title: Page ID
           type: string
