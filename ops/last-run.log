@@ -1,31 +1,19 @@
-run: 47980403556  step: register-2  status: success  at: 2026-12-08T03:39:19Z
+run: 47980656566  step: deploy  status: failure  at: 2026-12-08T03:40:59Z
 --- output
-Creating a Developer Space makes you its admin and the billing admin for its linked transaction account. As the admin, you'll be responsible for managing access and paying for any usage charges.
-
-{
-  "id": "9f7ac746-3751-4413-af5b-510595abf5c6",
-  "name": "FRONTIERA"
-}
-developer space: 9f7ac746-3751-4413-af5b-510595abf5c6
-
+The linter checks the app code for known errors. Warnings are issues you should fix, but they won't stop the app code from building.
 Press Ctrl+C to cancel.
 
-✔ You are assigning your app to this Developer Space: FRONTIERA.
+/home/runner/work/rulemap/rulemap/manifest.yml
+60:10   error    found duplicate module key 'get-readiness'  valid-module-required
 
-Registering the app to you.
+/home/runner/work/rulemap/rulemap/manifest.yml
+1:0     error    must NOT have more than 255 characters  MANIFEST_INVALID_RULE
 
-✔ Terms accepted. Continuing with app registration...
+93:6    error    action required properties are 'function, description, actionType, key' or 'function, description, actionVerb, key' or 'endpoint, description, actionVerb, key' or 'endpoint, description, actionType, key'  MANIFEST_INVALID_RULE
 
-Registering app...
+X 3 issues (3 errors, 0 warnings, 0 approvals)
+  Run forge lint --fix to automatically fix 1 error and 0 warnings.
 
-ℹ Registering app
-ℹ Creating environments
-
-✔ Registered rulemap
-
-Your app is ready to work on, deploy, and install. We created 3 environments you can deploy to: production, staging, development.
-
-Use forge deploy to deploy your app to an environment.
 --- forge whoami
 Logged in as Artem Meleshchenko (studio@frontiera.cl)
 Account ID: 712020:2d7d489b-df50-4bd9-bc9a-e91c1c3469b4
